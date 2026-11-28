@@ -93,18 +93,17 @@ Le label IA'm **n'affirme pas** :
 
 ## Ce dépôt contient / This repository contains
 
-- Logo (PNG, SVG)
-- Kit de marque / Brand kit
-- Modèles de licence / Licence templates
-- [Charte des valeurs / Charter of Values](IAm_Charte_Valeurs.docx)
-- [Guide des usages / Usage Guide](IAm_guide_d_usages.docx)
-- Manifeste / Manifesto
+- Le site https://iam-inside.eu (pages HTML à la racine, styles et scripts dans `assets/`)
+- Le magazine (`magazine/`) et les textes (`textes/`)
+- Les badges et le logo (`badges/`, PNG, SVG)
+- La page pour les concours, prix et festivals (`concours.html`)
+- Manifeste et mode d'emploi (PDF, Markdown)
 
 ---
 
 ## Contact
 
-Lionel Le Berre — [my.ai.inside@gmail.com](mailto:my.ai.inside@gmail.com)
+Lionel Le Berre — [liolb@iam-inside.eu](mailto:liolb@iam-inside.eu)
 Marque INPI n° 5212301 · Classe 41
 
 ---
