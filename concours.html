@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IA'm — Pour les concours, prix et festivals</title>
+  <meta name="description" content="Une clause prête à insérer dans votre règlement et un formulaire de déclaration pour savoir, sans soupçon, quelle part l'IA a prise dans les œuvres que vous recevez."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/styles.css"/>
+  <style>
+    /* Styles spécifiques à la page concours (variables globales de styles.css) */
+    .preambule { max-width: 65ch; margin: 0 auto; }
+    .preambule p { margin: 0 0 1rem; color: var(--text); font-size: 1.05rem; }
+    .preambule p:last-child { margin-bottom: 0; }
+    .preambule strong { color: var(--gold); font-weight: 500; }
+
+    .regle-or { max-width: 65ch; margin: 1.75rem auto 0; padding: 1.5rem 1.75rem; border-left: 2px solid var(--gold); }
+    .regle-or .label { font-family: 'DM Mono', monospace; color: var(--gold); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .regle-or p { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; line-height: 1.45; color: var(--text); font-style: italic; }
+
+    /* Bloc à copier */
+    .copy-block { max-width: 760px; margin: 1.5rem auto 0; background: var(--panel); border: 1px solid var(--gold-border); border-radius: 20px; overflow: hidden; }
+    .copy-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.4rem; background: var(--gold-soft); border-bottom: 1px solid var(--gold-border); }
+    .copy-head .eyebrow { margin: 0; }
+    .copy-btn { font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; background: transparent; color: var(--text); border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.45rem 0.95rem; cursor: pointer; }
+    .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .copy-text { padding: 1.5rem 1.6rem; font-size: 0.98rem; line-height: 1.6; color: var(--text); }
+    .copy-text h4 { font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700; margin: 0 0 0.8rem; }
+    .copy-text p { margin: 0 0 0.8rem; }
+    .copy-text p:last-child { margin-bottom: 0; }
+    .copy-text ul { margin: 0 0 0.8rem; padding-left: 1.2rem; }
+    .copy-text li { margin-bottom: 0.35rem; }
+    .copy-text .field { border-bottom: 1px dotted var(--line-strong); display: inline-block; min-width: 14ch; }
+    .copy-text .box { font-family: 'DM Mono', monospace; }
+
+    /* Options pour l'organisateur */
+    .options { max-width: 760px; margin: 1.5rem auto 0; display: grid; gap: 0.9rem; }
+    .option { padding: 1.1rem 1.3rem; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+    .option strong { display: block; margin-bottom: 0.25rem; font-weight: 500; }
+    .option span { color: var(--muted); font-size: 0.95rem; }
+
+    .cta { max-width: 65ch; margin: 1.5rem auto 0; text-align: center; }
+    .cta p { color: var(--muted); margin: 0 0 1.2rem; }
+    .cta .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+
+    @media print {
+      .nav, .copy-btn, .cta .actions, .footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="Accueil IA'm">
+        <img src="iam-logo-badge.png" alt="IA'm">
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html#label">Le label</a>
+        <a href="index.html#niveaux">Les niveaux</a>
+        <a href="index.html#usage">Mode d'emploi</a>
+        <a href="index.html#cases">Cas d'usages</a>
+        <a href="index.html#realisations">Réalisations</a>
+        <a href="index.html#ressources">Ressources</a>
+        <a href="concours.html" aria-current="page">Concours</a>
+        <a href="offre-pro.html">Offre pro</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-header">
+      <div class="wrap">
+        <div class="eyebrow">Concours · Prix · Festivals · Appels à projets</div>
+        <h1>Savoir quelle part l'IA a prise, sans soupçonner personne.</h1>
+        <p>Une clause prête à insérer dans votre règlement et un formulaire de déclaration pour vos participants. Gratuit, sans inscription.</p>
+        <div class="cta"><div class="actions">
+          <a href="#clause-section" class="btn btn-primary">La clause</a>
+          <a href="#formulaire-section" class="btn btn-secondary">Le formulaire</a>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 01 — LE PROBLÈME -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">01 — Votre situation</div>
+          <h2>Vous recevez des œuvres. Vous ne savez pas comment poser la question.</h2>
+        </div>
+        <div class="preambule">
+          <p>Interdire l'IA, c'est exclure des pratiques légitimes, comme la correction, la recherche ou les variantes. Tout autoriser sans rien demander, c'est laisser le jury et le public dans le flou. Et les détecteurs automatiques se trompent, dans les deux sens.</p>
+          <p>IA'm vous propose une troisième voie : <strong>demander à chaque participant de déclarer lui-même</strong> quelle part l'IA a prise dans son œuvre, avec un vocabulaire commun et simple.</p>
+          <p>Vous gardez la main sur la règle : ce que vous acceptez, ce que vous excluez, comment vous traitez une fausse déclaration. IA'm fournit les mots.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — LES TROIS NIVEAUX -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">02 — Le vocabulaire</div>
+          <h2>Un seul critère : qui porte la décision créative ?</h2>
+        </div>
+        <div class="options">
+          <div class="option"><strong>Assisté</strong><span>L'IA propose, l'auteur dispose. L'auteur décide de la forme finale. Exemples : correction, reformulation ponctuelle, recherche ou variantes validées.</span></div>
+          <div class="option"><strong>Initié</strong><span>Co-création assumée : un dialogue itératif avec l'IA, validé à chaque étape par l'auteur. Exemples : nouvelle co-construite, composition élaborée en dialogue.</span></div>
+          <div class="option"><strong>Généré</strong><span>La forme finale vient pour l'essentiel de l'IA ; l'auteur l'a retenue et la publie sans la retravailler significativement. Exemples : image diffusée telle quelle, texte produit par prompt et peu retravaillé.</span></div>
+        </div>
+        <div class="regle-or">
+          <div class="label">Ce que cela n'est pas</div>
+          <p>Les trois niveaux ne sont pas une échelle de valeur. Ils décrivent une manière de créer, pas la qualité d'une œuvre.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — LA CLAUSE -->
+    <section class="section" id="clause-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">03 — Pour votre règlement</div>
+          <h2>La clause, prête à coller.</h2>
+          <p>Adaptez les passages entre crochets à votre concours.</p>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-head">
+            <div class="eyebrow">Article — Usage de l'intelligence artificielle</div>
+            <button class="copy-btn" type="button" data-copy="clause">Copier</button>
+          </div>
+          <div class="copy-text" id="clause">
+            <h4>Article [X] — Déclaration de l'usage de l'intelligence artificielle</h4>
+            <p>Chaque participant déclare, pour chaque œuvre présentée, la part prise par des outils d'intelligence artificielle (IA) dans sa réalisation, à l'aide du formulaire de déclaration joint au présent règlement. Cette déclaration s'appuie sur le référentiel IA'm (iam-inside.eu), qui distingue trois niveaux selon qui décide de la forme finale de l'œuvre :</p>
+            <ul>
+              <li><strong>Assisté</strong> : l'IA a été utilisée comme aide ponctuelle (correction, recherche, variantes) ; l'auteur a décidé de la forme finale.</li>
+              <li><strong>Initié</strong> : l'œuvre résulte d'un dialogue itératif entre l'auteur et l'IA, validé par l'auteur à chaque étape.</li>
+              <li><strong>Généré</strong> : la forme finale vient pour l'essentiel de l'IA ; l'auteur l'a retenue et la publie sans la retravailler significativement.</li>
+            </ul>
+            <p>Le participant qui n'a utilisé aucun outil d'IA le déclare également.</p>
+            <p>[Texte et formulaire issus du référentiel IA'm, iam-inside.eu — licence CC BY 4.0.]
+            <p>[Choisir une option : Les œuvres des trois niveaux sont admises. / Les œuvres de niveau Généré ne sont pas admises. / Les œuvres de niveau Initié et Généré concourent dans une catégorie distincte.]</p>
+            <p>La déclaration est faite sur l'honneur. Elle peut être [communiquée au jury / rendue publique avec l'œuvre]. L'organisateur se réserve le droit de demander au participant des précisions sur sa démarche (étapes de travail, fichiers intermédiaires). Le résultat d'un outil de détection automatique ne peut constituer à lui seul la preuve d'une fausse déclaration. Avant toute décision, le participant est invité à présenter ses explications. Une déclaration manifestement inexacte peut alors entraîner [le déclassement / l'exclusion] de l'œuvre.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — LE FORMULAIRE -->
+    <section class="section" id="formulaire-section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">04 — Pour vos participants</div>
+          <h2>Le formulaire de déclaration.</h2>
+          <p>À joindre au dossier de candidature, sur papier ou dans votre formulaire en ligne.</p>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-head">
+            <div class="eyebrow">Formulaire — Déclaration IA'm</div>
+            <button class="copy-btn" type="button" data-copy="formulaire">Copier</button>
+          </div>
+          <div class="copy-text" id="formulaire">
+            <h4>Déclaration d'usage de l'intelligence artificielle (référentiel IA'm)</h4>
+            <p>Nom du participant : <span class="field">&nbsp;</span></p>
+            <p>Titre de l'œuvre : <span class="field">&nbsp;</span></p>
+            <p>Pour réaliser cette œuvre, j'ai utilisé des outils d'intelligence artificielle de la façon suivante (une seule case) :</p>
+            <p><span class="box">☐</span> Aucun outil d'IA.<br>
+               <span class="box">☐</span> <strong>Assisté</strong> : aide ponctuelle (correction, recherche, variantes). J'ai décidé de la forme finale.<br>
+               <span class="box">☐</span> <strong>Initié</strong> : dialogue itératif avec l'IA, que j'ai validé à chaque étape.<br>
+               <span class="box">☐</span> <strong>Généré</strong> : la forme finale vient pour l'essentiel de l'IA ; je l'ai retenue sans la retravailler significativement.</p>
+            <p>Si l'IA n'a produit qu'une partie de l'œuvre, précisez laquelle (ex. : la musique, le fond de l'image, la traduction) : <span class="field">&nbsp;</span></p>
+            <p>Outils utilisés (facultatif) : <span class="field">&nbsp;</span></p>
+            <p>Je déclare sur l'honneur l'exactitude de cette déclaration.</p>
+            <p>Date et signature : <span class="field">&nbsp;</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — DÉTECTEURS -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">05 — Et les vérifications ?</div>
+          <h2>La déclaration ne remplace pas votre jugement. Elle l'éclaire.</h2>
+        </div>
+        <div class="preambule">
+          <p>Vous restez libre de vérifier comme vous l'entendez. Mais un outil de détection ne produit qu'une probabilité, et il lui arrive d'accuser à tort. Une déclaration, elle, <strong>engage la personne qui la signe</strong>. En cas de doute, elle vous donne une base claire pour échanger avec le participant.</p>
+        </div>
+        <div class="regle-or">
+          <div class="label">En une phrase</div>
+          <p>Un détecteur soupçonne. Une déclaration engage.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 — CONTACT -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">06 — Utiliser IA'm</div>
+          <h2>Gratuit, sans inscription.</h2>
+        </div>
+        <div class="cta">
+          <p>Si vous le souhaitez, vous pouvez faire figurer le logo IA'm en tête du formulaire ou à côté des œuvres primées, avec le niveau déclaré : <a href="iam-logo-noir.png" download>télécharger le logo</a>. C'est facultatif.</p>
+          <p>La clause et le formulaire de cette page sont publiés sous licence <strong>CC BY 4.0</strong> : vous pouvez les reprendre et les adapter librement, y compris pour un concours commercial ou payant, en mentionnant IA'm (iam-inside.eu). Le logo IA'm peut accompagner cette déclaration, sans être modifié. Le reste du site reste sous CC BY-NC 4.0. Si vous les utilisez, faites-le-nous savoir : nous aimerions recueillir vos retours, et nous pouvons vous aider à les adapter à votre concours.</p>
+          <div class="actions">
+            <a href="mailto:liolb@iam-inside.eu?subject=IA'm — Utilisation pour un concours" class="btn btn-primary">Nous écrire</a>
+            <button class="btn btn-secondary" type="button" onclick="window.print()">Imprimer la page</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>IA'm — Label éthique de co-création avec l'IA</div>
+      <div>Marque déposée n° 5212301 · INPI · CC BY-NC 4.0</div>
+    </div>
+  </footer>
+
+  <script>
+    // Copie du texte de la clause ou du formulaire dans le presse-papiers.
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.getAttribute('data-copy'));
+        if (!el) return;
+        var text = el.innerText.replace(/ /g, ' ');
+        var done = function () {
+          var old = btn.textContent;
+          btn.textContent = 'Copié ✓';
+          setTimeout(function () { btn.textContent = old; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+        } else { fallback(text); done(); }
+      });
+    });
+    function fallback(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+
+</body>
+</html>
